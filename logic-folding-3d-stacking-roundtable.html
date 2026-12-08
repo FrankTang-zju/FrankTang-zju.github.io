@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta name="description" content="智猩猩圆桌派第1期学习整理：逻辑折叠与3D堆叠，破解AI芯片存储墙。逐条呈现24组问答。">
+  <title>圆桌学习｜逻辑折叠与3D堆叠 · 破解AI芯片“存储墙”</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121110;
+      --text: #f2efe8;
+      --text-2: #a8a39b;
+      --text-3: #817c75;
+      --line: rgba(242, 239, 232, 0.14);
+      --line-strong: rgba(242, 239, 232, 0.28);
+      --accent: #c87564;
+      --accent-soft: #d58b7c;
+      --chip: rgba(242, 239, 232, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+      hanging-punctuation: allow-end;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      overflow-wrap: break-word;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Source Han Sans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    .serif,
+    .masthead h1,
+    .sec-head h2,
+    .item h3,
+    .brand,
+    .quote-text {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSongti-SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif", Georgia, "Times New Roman", serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration: underline; color: var(--accent-soft); }
+    a:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: rgba(200, 117, 100, 0.28);
+      color: var(--text);
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 12px;
+      z-index: 100;
+    }
+    .skip:focus { top: 12px; }
+
+    .bar {
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .wrap {
+      width: min(720px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .masthead {
+      padding: 36px 0 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 26px;
+    }
+    .brand .slash {
+      color: var(--text-3);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .masthead h1 {
+      font-size: clamp(24px, 4.2vw, 32px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+    .dateline {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+    .dateline strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .lede {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-2);
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .toc-inner {
+      width: min(720px, calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-inner::after { content: ""; flex: 0 0 8px; }
+    .toc a {
+      flex: 0 0 auto;
+      color: var(--text-2);
+      font-size: 13px;
+      padding: 11px 0;
+      margin-right: 22px;
+      border-bottom: 2px solid transparent;
+    }
+    .toc a:hover {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom-color: var(--accent);
+    }
+    .toc a:focus-visible { outline-offset: -2px; }
+
+    section {
+      padding: 44px 0 12px;
+      scroll-margin-top: 56px;
+    }
+    section + section {
+      border-top: 1px solid var(--line-strong);
+    }
+    .sec-head {
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+    .sec-note {
+      margin: 8px 0 4px;
+      font-size: 13.5px;
+      color: var(--text-3);
+      line-height: 1.7;
+    }
+
+    .item {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 64px;
+    }
+    .sec-head + .item,
+    .sec-note + .item { border-top: 0; padding-top: 16px; }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.6;
+    }
+    .item-meta .num {
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+    .item-meta .sep {
+      margin: 0 0.55em;
+      color: var(--line-strong);
+    }
+    .kicker-src {
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .item h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .speakers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+    }
+    .chip strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .answer {
+      margin-top: 18px;
+    }
+    .answer + .answer { margin-top: 22px; }
+    .answer-who {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .answer p + p { margin-top: 0.85em; }
+    .answer p {
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .qualify {
+      margin-top: 1.05em;
+      padding: 2px 0 2px 14px;
+      border-left: 2px solid var(--accent);
+      color: var(--text-2);
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+    .qualify strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* people */
+    .people {
+      list-style: none;
+      margin-top: 4px;
+    }
+    .people li {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px 18px;
+      align-items: baseline;
+    }
+    .people .name {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .people .role {
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+    .people .role .tag {
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    /* highlights */
+    .hl-list {
+      list-style: none;
+      margin-top: 4px;
+      counter-reset: hl;
+    }
+    .hl-list li {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .hl-list a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+    .hl-list a:hover .quote-text { color: var(--accent-soft); }
+    .hl-list a:hover { text-decoration: none; }
+    .hl-meta {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .hl-meta .who { color: var(--accent); font-weight: 500; }
+    .quote-text {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .hl-jump {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-3);
+      font-family: "Noto Sans SC", sans-serif;
+    }
+
+    footer {
+      margin-top: 8px;
+      padding: 28px 0 64px;
+      border-top: 1px solid var(--line-strong);
+      font-size: 12.5px;
+      line-height: 1.85;
+      color: var(--text-3);
+    }
+    footer p + p { margin-top: 0.8em; }
+    footer .to-top { margin-top: 1.1em; }
+    footer .ed-label {
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      font-size: 11px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .wrap, .toc-inner { width: calc(100% - 36px); }
+      .masthead { padding: 28px 0 22px; }
+      .masthead h1 { letter-spacing: 0.02em; }
+      .item { padding: 24px 0; }
+      .item h3 { font-size: 18px; }
+      .answer p { font-size: 15.5px; line-height: 1.85; }
+      .toc a { margin-right: 16px; font-size: 12.5px; padding: 10px 0; }
+      section { padding: 32px 0 8px; }
+      .brand { letter-spacing: 0.1em; font-size: 14px; }
+      .people li { grid-template-columns: 1fr; gap: 4px; }
+      .quote-text { font-size: 16px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bar" aria-hidden="true"></div>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="masthead" id="top">
+    <div class="wrap">
+      <p class="brand">圆桌学习 <span class="slash">/</span> AI 芯片架构</p>
+      <h1>逻辑折叠与 3D 堆叠<br>破解 AI 芯片“存储墙”</h1>
+      <p class="dateline">
+        来源　<strong>智猩猩圆桌派第 1 期</strong>全文　·　编辑：家祥　·　新智英整理<br>
+        讨论日期　<strong>约 2026-11-04</strong>（文中写明；亚洲/上海）　·　本页整理时间 2026-12-08<br>
+        原文　<a href="https://mp.weixin.qq.com/s/y2ZnHH-ddSi6eIJ89EYrIw" target="_blank" rel="noopener noreferrer">微信推送链接</a>
+      </p>
+      <p class="lede">线上圆桌围绕“破解存储墙：逻辑折叠与 3D 堆叠如何助力中国 AI 芯片突围”。本页按议题逐条呈现 24 组问答，口语答问已整理为清晰段落并保留观点归属；文首金句可跳转正文。缩写首次出现附整理说明。本页为学习整理，非正式媒体或智猩猩官方界面。</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="栏目">
+    <div class="toc-inner">
+      <a href="#people">参会人</a>
+      <a href="#highlights">观点精选</a>
+      <a href="#define">定义与关系</a>
+      <a href="#drivers">架构驱动</a>
+      <a href="#routes">路线与切分</a>
+      <a href="#costs">代价与工程</a>
+      <a href="#memory">先进存储</a>
+      <a href="#chips">代表芯片</a>
+      <a href="#industry">产业突围</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+
+      <section id="people">
+        <div class="sec-head"><h2>参会人</h2></div>
+        <p class="sec-note">职务信息来自原文开篇介绍；主持人亦参与部分补充发言。</p>
+        <ul class="people">
+          <li><span class="name">陈巍</span><span class="role"><span class="tag">主持人</span>AI 芯片专家；本场联合出品人</span></li><li><span class="name">李莺</span><span class="role"><span class="tag">嘉宾</span>新紫光集团前沿技术研究院执行院长</span></li><li><span class="name">李攀林</span><span class="role"><span class="tag">嘉宾</span>微纳核芯副总经理、战略与市场负责人</span></li><li><span class="name">吴峰锋</span><span class="role"><span class="tag">嘉宾</span>中茵微电子技术总监</span></li><li><span class="name">李欣喜</span><span class="role"><span class="tag">嘉宾</span>芯力创新中心副总经理</span></li>
+        </ul>
+      </section>
+
+      <section id="highlights">
+        <div class="sec-head"><h2>专家观点精选</h2></div>
+        <p class="sec-note">原文文首 10 条金句；点击可跳到对应问答。</p>
+        <ol class="hl-list">
+          <li>
+          <a href="#q18">
+            <p class="hl-meta">精选 01　·　<span class="who">李攀林</span></p>
+            <p class="quote-text">韬定律难点在于 3D EDA</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q11">
+            <p class="hl-meta">精选 02　·　<span class="who">李攀林</span></p>
+            <p class="quote-text">HBF 实际要解决的是容量墙问题，而非完全替代 HBM</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q06">
+            <p class="hl-meta">精选 03　·　<span class="who">李莺</span></p>
+            <p class="quote-text">未来芯片必然走向堆叠形态，这几乎是中国创企必由之路</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q10">
+            <p class="hl-meta">精选 04　·　<span class="who">李欣喜</span></p>
+            <p class="quote-text">逻辑折叠/3D 堆叠的刀“切”在哪，取决于约束条件和应用场景</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q12">
+            <p class="hl-meta">精选 05　·　<span class="who">李莺</span></p>
+            <p class="quote-text">Groq LPU 需要跟模型算法绑定，才能极致发挥数据流架构优势</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q12">
+            <p class="hl-meta">精选 06　·　<span class="who">李莺</span></p>
+            <p class="quote-text">Groq LPU 必将从 SRAM 近存路线走向 DRAM 堆叠</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q13">
+            <p class="hl-meta">精选 07　·　<span class="who">李欣喜</span></p>
+            <p class="quote-text">英特尔 Ponte Vecchio 的“拼盘式”架构模式，对中小企业非常不友好</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q16">
+            <p class="hl-meta">精选 08　·　<span class="who">李欣喜</span></p>
+            <p class="quote-text">热感知任务调度是解决散热的必须功能</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q08">
+            <p class="hl-meta">精选 09　·　<span class="who">吴峰锋</span></p>
+            <p class="quote-text">存储成为 3D 技术早期的突破口和落地应用是必然趋势</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li><li>
+          <a href="#q21">
+            <p class="hl-meta">精选 10　·　<span class="who">吴峰锋</span></p>
+            <p class="quote-text">TSV 是一种资源，同时也是一把双刃剑</p>
+            <span class="hl-jump">跳转对应问答 →</span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      
+      <section id="define">
+        <div class="sec-head"><h2>定义与关系</h2></div>
+        <p class="sec-note">折叠与堆叠的概念边界、韬定律平台要求，以及与 LPU/GPU/TPU 等架构流派的关系。</p>
+        
+        <article class="item" id="q01">
+          <div class="item-meta">
+            <span class="num">问答 01</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>什么是折叠和堆叠，跟韬定律之间的关系？</h3>
+          <div class="speakers"><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>堆叠是相对更大的概念：HBM 采用 Micro Bump，国内也有 Hybrid Bonding 的 3D DRAM；这两种三维方案都落在堆叠维度里。所谓折叠，是把一块 2D 芯片里的一部分模块，通过 3D 堆叠挪到另一个维度。因此从定义上说，堆叠包括折叠。</p>
+<p>与韬定律的关系在于：它作为平台技术，信号与供电传输的 IO 接口密度很高，平台选型需要支撑这么多接口。韬定律的基本平台要求是 Wafer-to-Wafer 的 Hybrid Bonding；整体实现涉及面很广，复杂度也高。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　Hybrid Bonding（混合键合）指晶圆/芯片间以极细间距直接键合互连；Micro Bump 为微凸点互连。韬定律为华为提出的平台技术路线，本场语境强调其依赖高密度 Hybrid Bonding。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q02">
+          <div class="item-meta">
+            <span class="num">问答 02</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>平面芯片是“摊大饼”，3D 堆叠是“盖高楼”。逻辑折叠又像什么？</h3>
+          <div class="speakers"><span class="chip"><strong>李莺</strong></span><span class="chip"><strong>陈巍</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>城市往往先平面扩张再立体生长，地铁网络也是立体城市的写照。逻辑折叠比单纯“堆叠”更有动态意味：Hybrid Bonding 把堆叠 Pitch 做得更密，上下层更像一个整体；复杂的晶体管或电路模块分布在上下两层，共同调度与工作。因此逻辑折叠不只是物理叠高，还带有协同运作的含义。她回忆在 IBM 时期（约 2011 年）便接触过堆叠概念。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">陈巍</p>
+          <p>逻辑折叠与 3D 堆叠有概念交集，但折叠不限于芯片 Die 之间的堆叠，也可延伸到系统级、PCB 折叠乃至器件级等多个层面。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　Pitch 指键合/互连点间距；越小通常意味着更高互连密度。Die 指从晶圆切割出的单颗芯片裸片。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q03">
+          <div class="item-meta">
+            <span class="num">问答 03</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>3D 折叠/堆叠与 LPU、GPU、TPU 是什么关系？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>LPU、GPU、TPU 与 3D 折叠/堆叠是两个维度：前者是系统架构流派，后者是先进集成方法。GPU、LPU、TPU 都可以用折叠/堆叠来做。</p>
+<p>主流 GPU 偏并行通用计算；谷歌 TPU 更走数据流哲学；LPU 更极端，主要基于 SRAM、不用 DRAM。早期训练更吃通用并行，GPU 更合适；如今推理与推理成本压力加大，才出现 LPU 这类极端架构。无论哪一类，折叠/堆叠都有助于提升功耗、算力与内存带宽等综合表现。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　LPU（Language Processing Unit）本场语境主要指 Groq 一类以 SRAM 近存、数据流为主的推理架构；TPU 为谷歌张量处理器。</p>
+        </div>
+        </article>
+
+      </section>
+
+      
+      <section id="drivers">
+        <div class="sec-head"><h2>架构驱动与瓶颈</h2></div>
+        <p class="sec-note">为何要“变高”、算力与搬数哪个更卡，以及折叠后新出现的架构空间。</p>
+        
+        <article class="item" id="q04">
+          <div class="item-meta">
+            <span class="num">问答 04</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>“芯片的未来不是变小，而是变高”——从架构看，“变高”最先改变什么？</h3>
+          <div class="speakers"><span class="chip"><strong>吴峰锋</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>“变高”即用堆叠或折叠做纵向扩展，最先改变的是模块之间的相对距离，空间组织也由二维平面布局转向三维分配。</p>
+<p>二维里模块总有远近：紧耦合模块就近放，大型存储往往较远，远距离搬运带来更高功耗与延迟。引入垂直维度后，原先毫米量级的距离可缩短一到两个数量级，从而显著降低部分数据搬运的功耗与延迟。如何用好这一优势，取决于产品自身需求下的分区与切分；原本偏后端的布局问题，会被前置成架构阶段就必须考虑的目标。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q05">
+          <div class="item-meta">
+            <span class="num">问答 05</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>AI 芯片最大瓶颈是算力不够，还是数据搬不动？3D 堆叠解决哪一个？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>算力与带宽问题都能通过堆叠切入，关键看堆的是什么。</p>
+<p>约两三年前，主流是把 DRAM 堆到 Logic 上，面向推理、对治内存墙：DRAM 与计算核在短距离直接沟通，抬高内存带宽并降低搬运功耗。近一两年也出现 Logic on Logic：两层逻辑面对面折叠（他提到华为逻辑折叠），在更小空间堆更多晶体管/算力，并用垂直互联缩短核间延时。因此 3D 折叠/堆叠“怎么堆、堆什么”决定解决的是带宽问题还是单位体积算力问题。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　Logic on Logic 指逻辑芯片对逻辑芯片的三维堆叠；DRAM on Logic 指存储堆到逻辑之上。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q09">
+          <div class="item-meta">
+            <span class="num">问答 09</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>平面上最大限制是“线太长”。折叠后，哪些过去不敢做的架构变得可行？</h3>
+          <div class="speakers"><span class="chip"><strong>陈巍</strong></span><span class="chip"><strong>吴峰锋</strong></span><span class="chip"><strong>李莺</strong></span><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">陈巍</p>
+          <p>例如存储器过去多局限在单 Die 内；折叠/堆叠后，阵列与读取可分区放置，计算也可更近甚至与存储阵列整合，这些架构都可尝试。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>传统 SoC 里，运算单元要先进工艺提升 PPA，模拟或 I/O 未必需要同等先进节点。可在不同模块/接口上“划一刀”，高性能运算用先进工艺，模拟用成熟工艺，再堆叠，以换成本优势。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>认同异质工艺堆叠的成本逻辑。SRAM 随工艺微缩的收益往往弱于逻辑，因此许多方案把 SRAM 单独抽出——如 3D V-Cache，以及她提到的华为 9050 Pro 堆叠——把最优先进工艺留给计算。AMD 还将 CCD（CPU）与 XCD（GPU）混合堆叠（如 MI300A），用大带宽通路提升异构效率。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>对韬定律持乐观谨慎态度。业界共识难点在 3D EDA：若只叠简单 Cache，交互相对简单；若上下都是逻辑运算（逻辑 on 逻辑），信号与时序一致性难度陡增。交互模式越简单，实现可能性越大。</p>
+<p>他还设想：在国内工艺受限背景下，长鑫发布的 4F² 等方向是否可借鉴 XTacking 思路，把 periphery 电路折叠到另一层 Wafer，做类似 CMOS below array（CBA）以换更高存储密度；片上 3D DRAM 仍很难，器件与工程挑战大，但先把外围电路折叠出来、利用相对简单的交互，是可讨论的路径。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　PPA：功耗/性能/面积。3D EDA：面向三维设计的电子设计自动化工具链。CBA：把阵列外围 CMOS 电路放到阵列下方/另一层的做法。</p>
+        </div>
+        </article>
+
+      </section>
+
+      
+      <section id="routes">
+        <div class="sec-head"><h2>路线与切分</h2></div>
+        <p class="sec-note">RISC-V 与近存结合、切分刀口怎么选，以及存算/近存、HBF 与 RRAM 的判断。</p>
+        
+        <article class="item" id="q07">
+          <div class="item-meta">
+            <span class="num">问答 07</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>RISC-V 存算指令集与 3D 折叠/堆叠如何结合？怎么看高通 HBC？</h3>
+          <div class="speakers"><span class="chip"><strong>李攀林</strong></span><span class="chip"><strong>陈巍</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>RISC-V 与 3D 折叠/堆叠解决不同维度问题。HBC 与多数 3D 方案偏近存：底层逻辑 Die，上层大容量 3D DRAM，靠 Hybrid Bonding 拿大带宽。对比 2.5D：HBM 带宽需配 CoWoS 等先进封装与高密度 RDL，数据经平面再进逻辑 Die。</p>
+<p>RISC-V 侧更多解决底层逻辑 Die 的生态与可行性：微纳核芯以存算 Core 为基础，用 RISC-V 生态构建软件栈与编译指令集；与 d-Matrix 等 2D 数字存算相比，差异在于底层存算与 RISC-V 结合，把计算与存储放在更近的原位，减少搬运、降低功耗，尤其利于推理。成熟工艺也可换更高能效与算力密度；底层逻辑功耗更低，对后续平面扩展或垂直堆叠的可靠性更友好。</p>
+<p>HBC 底层也是逻辑 Die，与当前 3D 近存类似；高通在推，已有下游送样意向。业界最缺高带宽 Decode 算力卡：长文本 KV Cache 命中率对 Token 成本影响大（他以 DeepSeek Token 价格差异为例）。相对 HBM，HBC/其他 3D 可用较小容量、较低复杂度成本拿大带宽并做权重动态加载，他积极看待其在 Decode 场景的价值。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">陈巍</p>
+          <p>他看到 HBC 约 133TB/s 的传输速度很高，认为这类新存储接口可能对业界影响较大。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李攀林（补充）</p>
+          <p>该高带宽并不完全来自单芯片，可能包含跨 Die 或跨卡方案。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　HBC 本场语境指高通推动的高带宽近存/缓存类方案；Decode 指大模型自回归生成阶段；KV Cache 为注意力键值缓存。CoWoS/RDL 为 2.5D 先进封装相关技术。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q10">
+          <div class="item-meta">
+            <span class="num">问答 10</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>折叠/堆叠的“刀”该切在哪里？功能、流水线，还是计算与存储上下分开？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span><span class="chip"><strong>吴峰锋</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>先把系统功能切开再集成，是先进集成芯片系统设计的核心。怎么切，先看应用场景与约束：边缘推理成本上难用 HBM；要跑大模型又有容量、带宽与供应链约束。把约束与产品指标排序后（如手机侧每 Token 能耗往往最关键，外加成本、体积、热），可选方案往往已经不多——答案基本就出来了。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>切分即功能分区：要拿距离缩短的收益，也要计入 3D 键合、跨 Die 寄生、跨工艺 corner、时钟一致性与供电等复杂度，综合评估 PPA/性价比。</p>
+<p>按计算与存储切：HBM、AMD 3D V-Cache 是典型，存储功耗密度低、接口标准。按功能模块切：宜选较窄接口以减跨层信号线；若兼异构工艺，可进一步降成本——如英特尔 Foveros，Base Die 做 IO/缓存，上层运算 Die 做高性能计算。按流水线切：更偏逻辑折叠，在功能模块内部找性价比最高的切点，可能落到寄存器或组合逻辑，STA 时序收敛会极难，却也是后续发力方向。</p>
+<p>无论切在哪，上下层仍是不可分割的 SoC 一部分；切分决定垂直互连数量（含 TSV）、时序路径与最终 PPA，需结合产品形态选择。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　STA：静态时序分析。TSV：硅通孔，贯穿硅片的垂直互连。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q11">
+          <div class="item-meta">
+            <span class="num">问答 11</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>存算一体、近存计算与 3D 堆叠是什么关系？怎么看 HBF 与 RRAM？</h3>
+          <div class="speakers"><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>单纯存算偏 2D 概念；近存（Near Memory Computing）仍是逻辑与存储分开，用 Hybrid Bonding 缩短距离；存算（Processing/Compute in Memory）则是存与算更紧耦合，甚至“存即是算”。若逻辑 Die 本身是存算单元再做 3D，广义上可称 3D 存算；狭义则要求 3D 存储侧也带计算功能。</p>
+<p>3D 是否成为存算落地路径，看场景。带宽密集型 Decode 板卡上，成熟工艺低成本逻辑 Die + 3D 大带宽较有优势；他举例微纳核芯用 22nm 可接近更高节点算力密度，并受益于良率与供货稳定。算力密集型边缘场景（如视频监控）未必需要大带宽，便宜逻辑 Die 外挂 LPDDR 往往更经济。</p>
+<p>HBF、RRAM 因存储涨价受关注。他的判断：HBF 主要对治容量墙，按目前规划带宽未必显著高于 HBM，更可能部分替代 HBM，并探索大参数权重存放；完整替代不现实，存储仍呈计算—DRAM—更高容量层（如 HBF）—冷数据（SSD 等）的金字塔。对 RRAM 偏谨慎：新技术宜先在成熟 JEDEC 介质上做架构创新；新介质叠加新架构会带来排查不确定性。他倾向先从 SRAM/DRAM 等成熟介质做架构创新。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　HBF（High Bandwidth Flash）本场语境指以闪存类介质冲击高容量带宽层的路线；RRAM 为阻变存储器。JEDEC 为存储接口与标准组织。</p>
+        </div>
+        </article>
+
+      </section>
+
+      
+      <section id="costs">
+        <div class="sec-head"><h2>代价：散热、良率、TSV、EDA</h2></div>
+        <p class="sec-note">热感知与 STCO、冗余与良率、3D EDA 成熟度，以及 TSV 对布局的约束。</p>
+        
+        <article class="item" id="q16">
+          <div class="item-meta">
+            <span class="num">问答 16</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>堆得越高越难散热。热感知调度能否“设计掉”热问题？HBF 热密度怎么办？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span><span class="chip"><strong>李莺</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>热感知任务调度是必须功能，现有方案已广泛加入并持续创新。AI 推理发热大，更可怕的是不均匀：平均温度/平均 Power map 仿真掩盖不了局部热点——他估算约 2mm 距离温差可达 3°C 以上；热点引发电特性非线性变化并进一步产热，因此需要实时热感知调度。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>堆叠更易积热，设计之初就要做 STCO（系统技术协同优化）避免热点叠加。大型芯片布满 PVT sensor；AMD 等把响应时效从几十毫秒压到几毫秒，并用 DVFS 等手段压制瞬态发热。物理上仍需更强导热（如讨论中的金刚石铜、微流道等）。</p>
+<p>HBF 热高于 DRAM 堆叠，云端更难；边缘/端侧推理若计算调用不那么猛，热相对可控，HBF 更有发挥空间。总体上，早期把热“设计掉”优于事后硬散热，成本也更可控。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　提示语中称同样带宽下 NAND 热大致可为 DRAM 的约 8 倍，为讨论背景，非单独实验数据。STCO：System-Technology Co-Optimization。DVFS：动态电压频率调节。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q17">
+          <div class="item-meta">
+            <span class="num">问答 17</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>多层堆叠一层坏了可能整颗报废。冗余开销会不会吃掉 3D 收益？</h3>
+          <div class="speakers"><span class="chip"><strong>吴峰锋</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>堆叠后良率常用乘法估算：各层良率与键合良率都要计入。冗余不止加一层：层间垂直通路也可冗余。</p>
+<p>存储 Die 可做行列冗余修复；逻辑主 Die 应做完备 DFT，并对 SRAM 等做 Memory repair。TSV/Hybrid Bonding 可留备用通路，关键控制/时钟信号可用多孔 TSV 或多键合点增强鲁棒性。冗余预算应合理，可近似参考 2D 设计里 SRAM 冗余开销的量级。</p>
+<p>提升良率还可：partial good + binning，用控制器屏蔽坏核/坏存储块；Die on Wafer 尽量用 KGD（已知良品 Die）；切分时尽量切出高良率或可单独稳定流片的模块；控制 Die 面积（小 Die 良率通常更好）；测试方法学左移，完善良率估算与测试。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q18">
+          <div class="item-meta">
+            <span class="num">问答 18</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>跨层后时序、功耗、热要一起优化。EDA 跟上了吗？需要全新“3D 思维”吗？</h3>
+          <div class="speakers"><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>对逻辑折叠而言，功耗与热在一般 3D 堆叠里尚可粗粒度拆开（如 TCAD 仿真）；逻辑折叠则把时序（2D 与 3D 还要同步）、热与上下逻辑叠层优化揉在一起。</p>
+<p>韬定律提出后工具整体仍不成熟，但产业很振奋：CPU/GPU/NPU 与控制芯片厂商都在想“能不能也折叠一次”、异构叠法等。根子上是国内平台难以持续微缩，只能向垂直维度想办法；工程细节多、难度大。要把 2D/3D 时序、功耗、热放在同一套方法里，还需要工具先成熟，产品与设计方法学才会更多元；没工具则多停留在 idea 与专利，落地仍难。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　此条对应精选观点“韬定律难点在于 3D EDA”。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q21">
+          <div class="item-meta">
+            <span class="num">问答 21</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>TSV 带来的 floorplan 约束下，架构与设计有哪些思路？（现场提问）</h3>
+          <div class="speakers"><span class="chip"><strong>吴峰锋</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>TSV 是资源，能连通不同 Die；也是双刃剑，会占用布局与绕线资源。原则是尽量减少跨芯片 TSV 通信数量，并在切分与接口上精准规划，避免 TSV 过多拖累后端。</p>
+<p>还要看上下 Die 是否有先后：一颗已定、另一颗参照实现时，布局灵活性会大打折扣。后端可基于既有 TSV 布局做合理 floorplan，但需要架构、数据流与前端代码协同，才能把 TSV 约束消化掉。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　Floorplan：芯片物理规划/布局分区。本问由摩尔线程架构师贺诚提出，经陈巍转述。</p>
+        </div>
+        </article>
+
+      </section>
+
+      
+      <section id="memory">
+        <div class="sec-head"><h2>先进存储</h2></div>
+        <p class="sec-note">存储为何成为 3D 早期突破口，以及 Hybrid Bonding 3D DRAM 的量产与放量判断。HBF 详见问答 11。</p>
+        
+        <article class="item" id="q08">
+          <div class="item-meta">
+            <span class="num">问答 08</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>英伟达离不开 HBM，AMD 靠 3D V-Cache 翻倍缓存——3D 是否首先在改造存储层次？</h3>
+          <div class="speakers"><span class="chip"><strong>吴峰锋</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>3D 可改变模块相对距离，改造存储层次只是其中一种形式，却是最早形成规模的方向之一。HBM 叠 DRAM 解决带宽与容量；3D V-Cache 叠 SRAM 缩短访问距离。</p>
+<p>存储适合做早期 3D 突破，因为：计算与存储边界清晰、接口规整，容量与带宽收益易量化，利于降低架构与后端复杂度；相对高性能逻辑，存储功耗密度更低，热更可控；存储测试与冗余更成熟，利于堆叠后良率。因此存储成为 3D 早期突破口与落地应用，是必然趋势。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q22">
+          <div class="item-meta">
+            <span class="num">问答 22</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>3D DRAM 堆叠芯片目前能量产吗？</h3>
+          <div class="speakers"><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>若指 Hybrid Bonding 的 3D DRAM：他认为能量产，毋庸置疑。下游客户众多，海外也在用标准 3D DRAM 做扩容设计乃至外发；边缘侧较简单堆叠已有量产记录。</p>
+<p>会否放量：他认为会。美光发布 vHBM、vEIM 等动作显示头部厂商已开始转向；国内兆易创新处国际前列水平，紫光也有探索。存储大厂“掉头”难，但方向已有共识且头部开始动，因此 3D DRAM 能量产也一定会放量。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　vHBM/vEIM 为讨论中提及的美光相关产品/路线表述，以原文口径为准。</p>
+        </div>
+        </article>
+
+      </section>
+
+      
+      <section id="chips">
+        <div class="sec-head"><h2>代表芯片与案例</h2></div>
+        <p class="sec-note">AMD MI300、Groq LPU、Ponte Vecchio、NoC 三维化、Cerebras、Taalas 等文中案例。</p>
+        
+        <article class="item" id="q06">
+          <div class="item-meta">
+            <span class="num">问答 06</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>国际上有哪些知名 3D 折叠/堆叠芯片？为什么中国创企更热衷 3D？</h3>
+          <div class="speakers"><span class="chip"><strong>李莺</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>国际代表可从 AMD MI300 看起：HBM、片上总线、SRAM 缓存与计算层逻辑堆叠，历经 Face-to-Back、Face-to-Face 等演进（她提到已到 MI455 结构），在单位面积晶体管、片上总线与 Cache 上指标亮眼，依托台积电堆叠，也说明 Hybrid Bonding 在先进工艺厂逐步成熟。</p>
+<p>推理场景下大带宽与数据流更受关注：片内 SRAM 带宽可近百 TB/s。Groq 效果引人注目（英伟达亦有投资），d-Matrix 在 Hot Chips 也有论文；二者下一代都不约而同提到叠 DRAM 以扩容量，带宽也可到几十 T 量级。Cerebras 下一代亦有走向叠 DRAM 的说法。Hybrid Bonding、Wafer-on-Wafer、Die-on-Wafer 正走向可产品化。</p>
+<p>国内为何走堆叠：当年 Chiplet（2.5D/3D）重在大尺寸下异质组合提升良率、降成本；先进工艺微缩放缓后，堆叠可让单位面积晶体管翻倍——这也是韬定律所讲的异质异构与存算结合方向。中国创企在供应链与长臂管辖等约束下，要追赶乃至超越先进工艺主导性能，近存、计算加计算再加 DRAM 等堆叠，几乎是必由之路。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　Face-to-Face / Face-to-Back 指键合时两颗 Die 有源面相对或有源面朝向背面的堆叠取向。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q12">
+          <div class="item-meta">
+            <span class="num">问答 12</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>数据流架构怎么看？Groq LPU 走 SRAM 还是 DRAM？下一代会否用 HBS（3D SRAM）？</h3>
+          <div class="speakers"><span class="chip"><strong>李莺</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>数据流对应的另一端是通用 GPGPU（英伟达、AMD）：通用性、CUDA 生态与模型适配是优势。专有行业模型若强调极致推理效率与 Token 成本，则走数据流：硬件极简，靠模型、软件与编译器填满流水线。两条路分别服务“广泛适配”与“极致成本/功耗”。</p>
+<p>Groq LPU 硬件相对简单（矩阵/向量、部分算子、Load/Store 等），对编译器与算子要求高，最好与特定模型快速绑定才能发挥极致效率。片内约 500MB SRAM——极热存储、带宽极高但容量小；256 颗 LPU 机柜约 128GB，才到单张 H100/H200 量级，而许多单卡已超过。要“喂饱”它，软件与数据流排布压力极大。</p>
+<p>为扩容量适配更大模型，Groq 提出叠 DRAM：少数几层即可相对 SRAM 数倍乃至十余倍容量（一层或可达数 GB 到十几 GB），但异质工艺堆叠带来时序、良率与冗余复杂度。若与英伟达配合、坚持极致推理效率，少层 DRAM 即可；若目标是更大模型，可按需两层、四层。层数越多越要冗余与修调。</p>
+<p>关于 HBS（3D SRAM）：她认为 Groq 必将走向 DRAM 堆叠；层数少时未必再加 SRAM 层，SRAM 可留在先进工艺片内；层数多、良率相乘下降时，可能加一层做冗余修调，因而“有可能”采用 HBS，取决于代际与层数，是成本、良率与架构效率的取舍。她们自身方案则坚定走向 HBS + 多层 DRAM，同时仍坚持 GPGPU 通用方向；数据流宜与模型绑定。她并以新芯航途 Momenta 发布会上“大模型定义芯片”为例，说明软硬协同逻辑。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　HBS 本场问答括号注明为 3D SRAM。精选观点中“Groq 需与模型绑定”“必将走向 DRAM 堆叠”均出自本条。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q13">
+          <div class="item-meta">
+            <span class="num">问答 13</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>英特尔 Ponte Vecchio“拼盘式”架构，与折叠/堆叠有何异同？收益何在？</h3>
+          <div class="speakers"><span class="chip"><strong>吴峰锋</strong></span><span class="chip"><strong>李欣喜</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>Ponte Vecchio 横向把大芯片拆成多颗小芯片再先进封装整合，局部仍可 3D 叠，效果是横向拼加纵向摞。单独谈拼盘与折叠/堆叠：一个侧重横向、一个侧重纵向，共性是拆大做小再先进封装整合。关键区别：拼盘目标是拆解，堆叠目标是靠近。</p>
+<p>拆解收益：突破单颗 Reticle 光罩极限、封装内做更大规模算力；不同功能可选不同工艺以降成本；横向面积大，散热优于垂直堆叠——他提到该芯片有 16 块辅助散热 tile。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>产品看起来很酷。他们做过 interposer 上集成约 13 个芯粒，成本很高。英特尔用硅桥（两 Die 下小硅片搭接）而非整片 interposer，可突破光罩限制铺得更大；硅桥技术本身极具挑战，他们也在开发、尚未完全量产。</p>
+<p>从产品角度看，拼得越来越多常像炫技，成功产品少，核心是成本太高；对中小企业尤其不友好。可能获得经济收益的情形是：有共性芯粒由第三方提供、跨公司重用，单家只设计一两个主芯粒——否则几十芯粒拼接难有经济账。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q14">
+          <div class="item-meta">
+            <span class="num">问答 14</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>层间连接密度提高后，NoC 如何从二维走向三维？缓存一致性要重做吗？</h3>
+          <div class="speakers"><span class="chip"><strong>李莺</strong></span><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>NoC 连接众核并保障通信效率，通常与核同频或接近，对时序极敏感。物理上把 NoC 做成三维后，同质（如同为 7nm）或异质（如 7nm+12nm）堆叠的工艺偏差大，跨层时序极难。逻辑概念上的“三维 NoC”（单层上用斜线等做跨核通信）另当别论。</p>
+<p>她认为较有机会的是同质 Wafer 堆叠；即便同批次，OCV 也会让跨 Wafer corner 极多，需大量余量，且缺少堆叠后全速测试很难保证质量。因此 NoC 物理三维化危险、节奏不会太快。缓存一致性对众核 CPU 更重要，GPU 常不强制、更多靠软件同步；走向三维后 NoC 要求更高，一致性可能需额外加强。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>完全同意。他宁愿先把 2D NoC 管道拉满，接住 3D 带来的带宽；从 2D 到 3D NoC 不是单家 Fabless 能轻松搞定，工具与生态挑战大。若 2D 已到瓶颈，可考虑加 SRAM buffer layer 做分级“治水”，再让 NoC 逐步接收。缓存一致性方面，GPU 与他们的 SRAM CIM 逻辑芯片目前更可能先走偏软方式，硬实现挑战大。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　NoC：Network on Chip，片上网络。OCV：片上工艺偏差。</p>
+        </div>
+        </article>
+
+        <article class="item" id="q15">
+          <div class="item-meta">
+            <span class="num">问答 15</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>Cerebras“横向铺开”与 3D“纵向叠高”，谁更适合大模型？落地难点？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span><span class="chip"><strong>李莺</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>创新平台做过类似尝试（Die 贴到 Wafer 上的 Die-Wafer 路线），技术酷炫。Cerebras 并非只有一张晶圆：逻辑之上还加供电晶圆，属 Wafer-on-Wafer 3D，技术简单粗暴也好看，但产品经济性与性价比另说，发论文容易、落地难。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>Cerebras 把同构 Die 留在整片 Wafer，刻穿划片槽再连接，强调提升 Die 间连接效率。先进工艺（如 5nm）整片良率即便头部代工厂也常只在约五成量级，必然大量缺陷核，需冗余与修调跳过坏 Die（Hot Chips 论文有讨论）。</p>
+<p>挑战还包括片上总线、供电、翘曲：芯片钻孔钉在载板上；发热与动态翘曲使连接困难，论文强调柔性 Substrate。指标可以很高，但系统定制化与复杂度代价大。相对地，切开测试再重组（如讨论中的 Dojo 类形态）或有优势；其可借鉴处是更短、更可靠的 Die 间通信，代价是系统设计极复杂。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q24">
+          <div class="item-meta">
+            <span class="num">问答 24</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>AMD 收购的 Taalas：MPU（参数刻进电路）相对 Groq 有优势吗？</h3>
+          <div class="speakers"><span class="chip"><strong>李莺</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>Taalas 走 ROM 堆叠，把参数固化进 ROM，在数据流或针对性 ASIC AI 芯片上追求极致推理效率；换 ROM 或多一两层 mask 做参数替换以适配不同模型。</p>
+<p>方案很极致，难有很好通用性；在小尺寸模型与特定领域有成本与效率优势，有生命力。对通用与大规模应用仍有问题——这是她的个人观点。</p>
+
+          <p class="qualify"><strong>整理说明</strong>　MPU 问句中释义为 model as a computer：参数刻在电路中而非存于常规 mem。原文写作 AISC，整理时保留讨论原意（ASIC 类定制）。</p>
+        </div>
+        </article>
+
+      </section>
+
+      
+      <section id="industry">
+        <div class="sec-head"><h2>产业与国产算力突围</h2></div>
+        <p class="sec-note">跨层协同短板、三到五年架构展望，以及国产供应链卡点。</p>
+        
+        <article class="item" id="q19">
+          <div class="item-meta">
+            <span class="num">问答 19</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>国内团队在架构—封装—系统“跨层协同”上最缺什么？</h3>
+          <div class="speakers"><span class="chip"><strong>李莺</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李莺</p>
+          <p>3D 在国内很难：除韬定律外，她提到紫光 5 月的紫弦架构也在谈三维化。EDA、工艺选择、各层放什么组件、检查与 Sign-off、良率手段是否完备，都要一起看。堆叠昂贵（Bonding、封装、良率损失），Face-to-Back / Face-to-Face / Back-to-Back 等多种形态下高速接口信号质量（可能穿多层硅/TSV）需要架构、物理、工程、时序、封装联合仿真。大厂或有经验的设计服务公司才较有全套能力；国产 EDA 尤其不完善。</p>
+<p>热与良率绕不开：需要 3D DFT 定位缺陷在哪一层或是否在 Hybrid Bonding，并配合冗余修调；热则需联合设计错开热点、预留散热通道。她认为最缺的是 EDA 相关——尤其 3D DFT、3D 签核与跨 Die 联合设计/验证：数据量在先进工艺单层已很大，堆叠后再加跨层链路，投片前最吃力。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q20">
+          <div class="item-meta">
+            <span class="num">问答 20</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>三到五年后，主流 AI 芯片架构会是什么样子？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span><span class="chip"><strong>吴峰锋</strong></span><span class="chip"><strong>李攀林</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>未来三到五年将是推理芯片/系统架构的黄金期，目前数十种方向里或有两三种胜出，尚难断言；但未来主流肯定不是今天大家看到的样子。同时，今天被排除的选项未来可能回来，也会出现新选项。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">吴峰锋</p>
+          <p>仍会以先进制程逻辑 Die 为核心，用 3D 堆叠或横向拼盘持续抬升存储带宽与容量；依托标准化接口与高速互联外扩，光互联也可能进入。整体仍是 AI 异构计算系统。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">李攀林</p>
+          <p>推理与 Decode 需求会是主流；从大厂动向（如英伟达相关投资、Groq 传做 3D DRAM 等）看，3D 方向相对确定。但底层逻辑 Die 走 LPU、NPU、SRAM CIM 还是 GPU，仍会有路线与能力背景之争，争议会更大。</p>
+
+        </div>
+        </article>
+
+        <article class="item" id="q23">
+          <div class="item-meta">
+            <span class="num">问答 23</span>
+            <span class="sep">/</span>
+            <span class="kicker-src">圆桌问答</span>
+            
+          </div>
+          <h3>混合键合、TSV、DRAM 晶圆——国产供应链哪一环最卡？</h3>
+          <div class="speakers"><span class="chip"><strong>李欣喜</strong></span><span class="chip"><strong>陈巍</strong></span></div>
+          <div class="answer">
+          <p class="answer-who">李欣喜</p>
+          <p>现在看起来每一环都很卡；先进集成芯片设计中每个都是瓶颈，可选方案本就不多，最大挑战就是供应链。</p>
+
+        </div><div class="answer">
+          <p class="answer-who">陈巍</p>
+          <p>赞同：产业链仍在前进，中间许多环节需要磨合与优化。</p>
+
+        </div>
+        </article>
+
+      </section>
+
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="ed-label">编辑说明</span>
+      <p>事实与引语来自智猩猩圆桌派第 1 期全文整理稿（微信推送：逻辑折叠与3D堆叠，破解AI芯片“存储墙”｜圆桌派2万字全文）。观点归属按原文发言人标注；整理说明仅为缩写与语境注释，不代表专家原话。</p>
+      <p>原文链接：<a href="https://mp.weixin.qq.com/s/y2ZnHH-ddSi6eIJ89EYrIw" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/y2ZnHH-ddSi6eIJ89EYrIw</a></p>
+      <p>本页为学习向排版整理，非智猩猩、新智英或相关嘉宾所属机构的官方页面。</p>
+      <p class="to-top"><a href="#top">返回刊头</a></p>
+    </div>
+  </footer>
+</body>
+</html>
